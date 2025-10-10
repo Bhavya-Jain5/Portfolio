@@ -4,217 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Bhavya Jain – Unity Game Developer Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Montserrat', Arial, sans-serif;
-      margin: 0;
-      background: linear-gradient(135deg, #23243a 0%, #22263c 70%, #22364f 100%);
-      color: #e3e9f3;
-      min-height: 100vh;
-    }
-    header {
-      text-align: center;
-      padding: 4rem 1rem 2.2rem 1rem;
-      background: linear-gradient(135deg, #273c75 50%, #19243b 100%);
-      box-shadow: 0 2px 12px 0 rgba(16,30,40,0.07);
-    }
-    .avatar {
-      width: 98px;
-      height: 98px;
-      border-radius: 50%;
-      margin: 0 auto 1.2rem auto;
-      display: block;
-      border: 3px solid #30cfff;
-      object-fit: cover;
-      background: #1a223b;
-    }
-    h1 {
-      margin: 0 0 0.3rem 0;
-      font-size: 2.7rem;
-      letter-spacing: -2px;
-      font-weight: 600;
-      color: #fff;
-    }
-    .hero-tags {
-      font-size: 1.1rem;
-      margin-bottom: 1.1rem;
-      color: #68e7fc;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-    .hero-blurb {
-      font-size: 1.22rem;
-      color: #e3e9f3;
-      max-width: 540px;
-      margin: 1.1rem auto 0.8rem auto;
-      line-height: 1.6;
-      font-weight: 400;
-      text-shadow: 0 2px 8px #0c1822a4;
-    }
-    .available {
-      background: #68e7fc;
-      color: #17212b;
-      display: inline-block;
-      padding: 0.4em 1.3em;
-      font-weight: bold;
-      border-radius: 30px;
-      font-size: 1.09rem;
-      margin: 1.3rem auto 0 auto;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      transition: background-color 0.2s, transform 0.2s;
-      cursor: pointer;
-    }
-    .available:hover {
-      background-color: #fff;
-      transform: scale(1.05);
-    }
-    .container {
-      max-width: 1160px;
-      margin: 2.5rem auto 2rem auto;
-      padding: 0 1rem;
-    }
-    h2.section-title {
-      font-size: 2rem;
-      color: #30cfff;
-      margin-bottom: 2.4rem;
-      font-weight: 600;
-      text-align: left;
-      letter-spacing: -1px;
-      margin-left: 0.2rem;
-      text-shadow: 0 2px 12px #0c182236;
-    }
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.3rem;
-      margin-bottom: 3rem;
-    }
-    .card {
-      background: #27334d;
-      border-radius: 16px;
-      box-shadow: 0 4px 30px rgba(36,70,100,0.13);
-      padding: 1.5rem 1.2rem 1.1rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.13s, box-shadow 0.13s;
-      min-width: 0;
-      border: 1px solid #303d57;
-    }
-    .card:hover {
-      transform: translateY(-6px) scale(1.025);
-      box-shadow: 0 16px 36px rgba(70,230,250,0.10), 0 2px 16px #0e212a30;
-      border-color: #30cfff;
-    }
-    .card h3 {
-      margin-top: 0;
-      margin-bottom: 0.6rem;
-      font-size: 1.19rem;
-      color: #fff;
-      letter-spacing: 0.01em;
-    }
-    .tags {
-      margin-bottom: 0.6rem;
-    }
-    .tag {
-      display: inline-block;
-      background: #30cfff;
-      color: #17363e;
-      font-size: 0.82rem;
-      padding: 0.16rem 0.68rem;
-      border-radius: 3px;
-      margin-right: 0.4rem;
-      margin-bottom: 0.22rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-    .card ul {
-      margin-top: 0;
-      margin-bottom: 0.85rem;
-      padding-left: 1.2rem;
-      font-size: 0.97rem;
-      color: #e3e8ed;
-      flex-grow: 1; 
-    }
-    .card p {
-      font-size: 0.98rem;
-      color: #bbdeea;
-      margin-top: auto;
-      line-height: 1.5;
-    }
-    .card video, .card .yt-embed {
-      width: 100%;
-      border-radius: 9px;
-      background: #162330;
-      margin-top: 0.8rem;
-      margin-bottom: 0.25rem;
-      box-shadow: 0 4px 20px #1e293b50;
-      aspect-ratio: 16 / 9;
-      height: auto;
-      min-height: 180px;
-    }
-    .card .yt-embed { padding: 0; margin: 0.8rem 0 0.25rem 0; border: none; }
-    #contact {
-      background: linear-gradient(135deg, #273c75 20%, #19243b 100%);
-      padding: 3rem 1rem;
-      text-align: center;
-    }
-    .contact-box {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .contact-box h2 {
-      font-size: 2.2rem;
-      color: #fff;
-      margin-top: 0;
-      margin-bottom: 1rem;
-    }
-    .contact-box p {
-      font-size: 1.1rem;
-      color: #e3e9f3;
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-    .contact-buttons a {
-      background: #30cfff;
-      color: #17212b;
-      padding: 0.8rem 1.8rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      margin: 0 0.5rem;
-      transition: background-color 0.2s, transform 0.2s;
-      display: inline-block;
-      cursor: pointer;
-    }
-    .contact-buttons a:hover {
-      background-color: #fff;
-      transform: scale(1.05);
-    }
-    @media (max-width: 1200px) {
-      .project-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 800px) {
-      .project-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-      .container { padding: 0 0.5rem; }
-      .card { padding: 1rem; }
-    }
-    @media (max-width: 600px) {
-       h1 { font-size: 2.2rem; }
-      .hero-blurb { font-size: 1.1rem; }
-      .contact-buttons a {
-        display: block;
-        margin: 0 auto 1rem auto;
-        max-width: 250px;
-      }
-    }
-  </style>
+  <meta name="description" content="Unity Game Developer with 2+ years studio experience. Specializing in multiplayer systems, puzzle mechanics, UGC tools, and professional game development. Available for freelance work.">
+  <meta name="keywords" content="Unity Developer, Game Developer, Multiplayer Games, Puzzle Games, UGC, Game Programming, Freelance Developer">
+  <meta property="og:title" content="Bhavya Jain – Unity Game Developer Portfolio">
+  <meta property="og:description" content="Unity Game Developer with 2+ years studio experience. Specializing in multiplayer systems, puzzle mechanics, UGC tools, and professional game development.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="myphoto.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
-    <img class="avatar" src="myphoto.jpg" alt="Bhavya Jain photo" />
+    <img class="avatar" src="myphoto.jpg" alt="Bhavya Jain photo" loading="lazy" />
     <h1>Bhavya Jain</h1>
     <div class="hero-tags">Unity Developer | Multiplayer • Puzzle • UGC • Prototyping</div>
     <div class="hero-blurb">
@@ -223,186 +25,346 @@
     <a onclick="copyEmail(event)" href="mailto:jainbhavya051202@gmail.com" class="available">✅ Available for Freelance Work – Let's Talk!</a>
   </header>
   <div class="container">
-    <h2 class="section-title">Selected Projects</h2>
+    <h2 class="section-title">Projects</h2>
     <div class="project-grid">
 
       <div class="card">
-        <h3>Crystal Heroes (Match-3 Combat RPG)</h3>
-        <div class="tags"><span class="tag">Match-3</span><span class="tag">RPG</span><span class="tag">Steam</span><span class="tag">Professional</span></div>
-        <ul>
-            <li>Shipped a full match-3 combat RPG on Steam</li>
-            <li>Developed core gameplay mechanics, combat system, and UI/UX</li>
-            <li>Integrated complex progression and character upgrade systems</li>
-        </ul>
-        <p>My contribution to a professional Match-3 Combat RPG shipped on Steam. I was responsible for bringing core game systems to life, ensuring a polished player experience from combat encounters to strategic progression and responsive UI.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/SXrVQ2xxHkk?si=nyRgCE-hBdJNINtH" frameborder="0" allowfullscreen></iframe>  
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Crystal Heroes (Match-3 Combat RPG)</h3>
+            <div class="tags"><span class="tag">Match-3</span><span class="tag">RPG</span><span class="tag">Steam</span><span class="tag">Professional</span></div>
+            <ul>
+                <li>Shipped a full match-3 combat RPG on Steam</li>
+                <li>Developed core gameplay mechanics, combat system, and UI/UX</li>
+                <li>Integrated complex progression and character upgrade systems</li>
+            </ul>
+            <p>My contribution to a professional Match-3 Combat RPG shipped on Steam. I was responsible for bringing core game systems to life, ensuring a polished player experience from combat encounters to strategic progression and responsive UI.</p>
+            <div class="project-links">
+              <a href="https://store.steampowered.com/app/2714220/Crystal_Heroes/" target="_blank" rel="noopener noreferrer">🎮 Play on Steam</a>
+            </div>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/SXrVQ2xxHkk?si=nyRgCE-hBdJNINtH" frameborder="0" allowfullscreen></iframe>  
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Blackjack Multiplayer System</h3>
-        <div class="tags"><span class="tag">Multiplayer</span><span class="tag">Netcode</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Online Blackjack using Unity Netcode for GameObjects</li>
-          <li>Authoritative Server Logic & Client-Side Prediction</li>
-          <li>Optimized for dedicated or player-hosted servers</li>
-        </ul>
-        <p>A robust multiplayer foundation built from scratch with Unity Netcode. This project proves my ability to handle complex networking challenges with authoritative server logic, ensuring a cheat-resistant and stable player experience ready for production.</p>
-        <video controls poster="videos/Blackjack_poster.jpg"><source src="videos/Blackjack.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Soda Pack</h3>
+            <div class="tags"><span class="tag">Grid Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Professional project: Built core logic for studio release</li>
+              <li>Modular block spawn, designer-defined level flow</li>
+              <li>All game UI, animations, grid updates</li>
+            </ul>
+            <p>Place multicolored blocks to clear cans on a conveyor. Custom content setup, smooth interaction, scaling difficulty.</p>
+            <div style="height: 2rem;"></div>
+            <div class="project-links">
+              <a href="https://drive.google.com/file/d/1f-FlkU2Rxu_K2e3Tq67ghdXn_gugBtEI/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎮 Play Demo</a>
+            </div>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>PlugMatch</h3>
-        <div class="tags"><span class="tag">Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Full rope-based puzzle game, shipped for a studio</li>
-          <li>Data-driven levels using ScriptableObjects</li>
-          <li>Designed and implemented all core gameplay & UI</li>
-        </ul>
-        <p>A shipped professional title where I developed the core gameplay from the ground up. The fully data-driven system (using ScriptableObjects) empowered designers to create and balance new levels without writing a single line of code, accelerating production significantly.</p>
-        <video controls poster="videos/PlugMatch_poster.jpg"><source src="videos/PlugMatch.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>PlugMatch</h3>
+            <div class="tags"><span class="tag">Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Full rope-based puzzle game, shipped for a studio</li>
+              <li>Data-driven levels using ScriptableObjects</li>
+              <li>Designed and implemented all core gameplay & UI</li>
+            </ul>
+            <p>A shipped professional title where I developed the core gameplay from the ground up. The fully data-driven system (using ScriptableObjects) empowered designers to create and balance new levels without writing a single line of code, accelerating production significantly.</p>
+            <div class="project-links">
+              <a href="https://play.google.com/store/apps/details?id=com.serenico.labs.plug.match.puzzle.rope.link.game" target="_blank" rel="noopener noreferrer">📱 Play on Google Play</a>
+            </div>
+            <video controls preload="metadata" aria-label="PlugMatch rope-based puzzle game demonstration">
+              <source src="videos/PlugMatch.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/PlugMatch.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Runner with Level Editor</h3>
-        <div class="tags"><span class="tag">UGC</span><span class="tag">Prototype</span><span class="tag">Unity + Firebase</span></div>
-        <ul>
-          <li>Custom in-game level editor tool</li>
-          <li>Real-time level sharing via Firebase backend</li>
-          <li>Full runner mechanics and drag-drop UI</li>
-        </ul>
-        <p>A complete User-Generated Content (UGC) proof-of-concept. I designed and built both the in-game level editor and the seamless Firebase backend, allowing a community of players to create, share, and play levels in real time.</p>
-        <video controls poster="videos/RunnerEditor_poster.jpg"><source src="videos/RunnerEditor.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Runner with Level Editor</h3>
+            <div class="tags"><span class="tag">UGC</span><span class="tag">Prototype</span><span class="tag">Unity + Firebase</span></div>
+            <ul>
+              <li>Custom in-game level editor tool</li>
+              <li>Real-time level sharing via Firebase backend</li>
+              <li>Full runner mechanics and drag-drop UI</li>
+            </ul>
+            <p>A complete User-Generated Content (UGC) proof-of-concept. I designed and built both the in-game level editor and the seamless Firebase backend, allowing a community of players to create, share, and play levels in real time.</p>
+            <video controls preload="metadata" aria-label="Runner with Level Editor UGC demonstration">
+              <source src="videos/RunnerEditor.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/RunnerEditor.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Soda Pack</h3>
-        <div class="tags"><span class="tag">Grid Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Professional project: Built core logic for studio release</li>
-          <li>Modular block spawn, designer-defined level flow</li>
-          <li>All game UI, animations, grid updates</li>
-        </ul>
-        <p>Place multicolored blocks to clear cans on a conveyor. Custom content setup, smooth interaction, scaling difficulty.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy" frameborder="0" allowfullscreen></iframe>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Blackjack Multiplayer System</h3>
+            <div class="tags"><span class="tag">Multiplayer</span><span class="tag">Netcode</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Online Blackjack using Unity Netcode for GameObjects</li>
+              <li>Authoritative Server Logic & Client-Side Prediction</li>
+              <li>Optimized for dedicated or player-hosted servers</li>
+            </ul>
+            <p>A robust multiplayer foundation built from scratch with Unity Netcode. This project proves my ability to handle complex networking challenges with authoritative server logic, ensuring a cheat-resistant and stable player experience ready for production.</p>
+            <video controls preload="metadata" aria-label="Blackjack Multiplayer System gameplay demonstration">
+              <source src="videos/Blackjack.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/Blackjack.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Thieves Destiny</h3>
-        <div class="tags"><span class="tag">Game Jam Winner</span><span class="tag">Team</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Game jam winner – 1 week, team of 5</li>
-          <li>Developed player logic, block interactions, UI</li>
-          <li>Unique sky-path puzzle with limited placement</li>
-        </ul>
-        <p>Guide a stunt-thief by building a path in the sky with jump pads, elevators, and tiles—win by smart placement.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/p4aDTPQrNRA?si=ZRWXr3L42gQ4cRnK" frameborder="0" allowfullscreen></iframe>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Thieves Destiny</h3>
+            <div class="tags"><span class="tag">Game Jam Winner</span><span class="tag">Team</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Game jam winner – 1 week, team of 5</li>
+              <li>Developed player logic, block interactions, UI</li>
+              <li>Unique sky-path puzzle with limited placement</li>
+            </ul>
+            <p>Guide a stunt-thief by building a path in the sky with jump pads, elevators, and tiles—win by smart placement.</p>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/p4aDTPQrNRA?si=ZRWXr3L42gQ4cRnK" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Tentaizu</h3>
-        <div class="tags"><span class="tag">Logic Puzzle</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Custom implementation of 7x7 “hidden star” puzzle</li>
-          <li>Number clues, unique solution logic</li>
-          <li>All UI, gameplay loop, and win detection</li>
-        </ul>
-        <p>Inspired by Japanese celestial map puzzles. Find all 10 hidden stars using grid-based deduction and logic clues.</p>
-        <video controls><source src="videos/Tentaizu.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Tentaizu</h3>
+            <div class="tags"><span class="tag">Logic Puzzle</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Custom implementation of 7x7 "hidden star" puzzle</li>
+              <li>Number clues, unique solution logic</li>
+              <li>All UI, gameplay loop, and win detection</li>
+            </ul>
+            <p>Inspired by Japanese celestial map puzzles. Find all 10 hidden stars using grid-based deduction and logic clues.</p>
+            <video controls preload="metadata" aria-label="Tentaizu logic puzzle game demonstration">
+              <source src="videos/Tentaizu.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/Tentaizu.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Solitaire Jam</h3>
-        <div class="tags"><span class="tag">Card Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Custom level system via ScriptableObjects</li>
-          <li>Mobile-friendly, clean UI and auto-solve logic</li>
-          <li>Highly modular, built for expansion</li>
-        </ul>
-        <p>Puzzle card sorter for mobile, with creative sorting rules and a flexible level system for rapid content iteration.</p>
-        <video controls><source src="videos/SolitaireJam.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Solitaire Jam</h3>
+            <div class="tags"><span class="tag">Card Puzzle</span><span class="tag">Professional</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Custom level system via ScriptableObjects</li>
+              <li>Mobile-friendly, clean UI and auto-solve logic</li>
+              <li>Highly modular, built for expansion</li>
+            </ul>
+            <p>Puzzle card sorter for mobile, with creative sorting rules and a flexible level system for rapid content iteration.</p>
+            <div class="project-links">
+              <a href="https://drive.google.com/file/d/1Osq77hL3d_KvNaTfVyh1Kx7XtRA-CnCr/view?usp=sharing" target="_blank" rel="noopener noreferrer">🎮 Play Demo</a>
+            </div>
+            <video controls preload="metadata" aria-label="Solitaire Jam card puzzle game demonstration">
+              <source src="videos/SolitaireJam.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/SolitaireJam.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>15 Chinese Soldiers</h3>
-        <div class="tags"><span class="tag">Narrative Action</span><span class="tag">Game Jam</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Team project (2 weeks, college jam)</li>
-          <li>Gameplay programming, player logic, AI dialog system</li>
-          <li>Story-driven, narrative twist on action gameplay</li>
-        </ul>
-        <p>Survive a trippy drug-fueled zombie apocalypse… or is it? A jam game blending reality, hallucination, and AI-driven story.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/XhwYlf5VZlM?si=fAzsloj5x_i4KULb" frameborder="0" allowfullscreen></iframe>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>15 Chinese Soldiers</h3>
+            <div class="tags"><span class="tag">Narrative Action</span><span class="tag">Game Jam</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Team project (2 weeks, college jam)</li>
+              <li>Gameplay programming, player logic, AI dialog system</li>
+              <li>Story-driven, narrative twist on action gameplay</li>
+            </ul>
+            <p>Survive a trippy drug-fueled zombie apocalypse… or is it? A jam game blending reality, hallucination, and AI-driven story.</p>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/XhwYlf5VZlM?si=fAzsloj5x_i4KULb" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Falling Block</h3>
-        <div class="tags"><span class="tag">Endless Runner</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Optimized block dropper, inspired by community tutorials</li>
-          <li>Shop system, unlockable space/asteroid themes</li>
-          <li>Procedural spawn, scaling speed and challenge</li>
-        </ul>
-        <p>Dodge falling blocks, collect coins, and unlock new looks. Simple, addictive, endless runner built from scratch.</p>
-        <video controls><source src="videos/FallingBlock.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Falling Block</h3>
+            <div class="tags"><span class="tag">Endless Runner</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Optimized block dropper, inspired by community tutorials</li>
+              <li>Shop system, unlockable space/asteroid themes</li>
+              <li>Procedural spawn, scaling speed and challenge</li>
+            </ul>
+            <p>Dodge falling blocks, collect coins, and unlock new looks. Simple, addictive, endless runner built from scratch.</p>
+            <video controls preload="metadata" aria-label="Falling Block endless runner game demonstration">
+              <source src="videos/FallingBlock.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/FallingBlock.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Grapple Up</h3>
-        <div class="tags"><span class="tag">Endless Swinger</span><span class="tag">Mobile</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Endless “Spiderman” rope-swing runner</li>
-          <li>3500+ downloads on Play Store (college project)</li>
-          <li>Player logic, shop system, game loop/UX</li>
-        </ul>
-        <p>Swing through city skylines, avoid falling, and unlock new characters. Built as a team, published, and got real user feedback!</p>
-        <video controls><source src="videos/GrappleUp.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Grapple Up</h3>
+            <div class="tags"><span class="tag">Endless Swinger</span><span class="tag">Mobile</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Endless "Spiderman" rope-swing runner</li>
+              <li>3500+ downloads on Play Store (college project)</li>
+              <li>Player logic, shop system, game loop/UX</li>
+            </ul>
+            <p>Swing through city skylines, avoid falling, and unlock new characters. Built as a team, published, and got real user feedback!</p>
+            <video controls preload="metadata" aria-label="Grapple Up endless swinger game demonstration">
+              <source src="videos/GrappleUp.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/GrappleUp.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Pako Forever Clone</h3>
-        <div class="tags"><span class="tag">Arcade Clone</span><span class="tag">Jam</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Remake of hit game Pako Forever (arcade chase)</li>
-          <li>Twist: skateboarder + zombies instead of cars</li>
-          <li>All gameplay, enemy, and movement logic</li>
-        </ul>
-        <p>Chase, dodge, and survive waves of zombies with unique player twists. Fast prototype, inspired by real-world hit.</p>
-        <video controls><source src="videos/PakoForeverClone.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Pako Forever Clone</h3>
+            <div class="tags"><span class="tag">Arcade Clone</span><span class="tag">Jam</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Remake of hit game Pako Forever (arcade chase)</li>
+              <li>Twist: skateboarder + zombies instead of cars</li>
+              <li>All gameplay, enemy, and movement logic</li>
+            </ul>
+            <p>Chase, dodge, and survive waves of zombies with unique player twists. Fast prototype, inspired by real-world hit.</p>
+            <video controls preload="metadata" aria-label="Pako Forever Clone arcade chase game demonstration">
+              <source src="videos/PakoForeverClone.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/PakoForeverClone.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Simple Boss Fight</h3>
-        <div class="tags"><span class="tag">Boss Battle</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Solo action prototype: multi-phase boss battle</li>
-          <li>Custom damage, attack patterns, basic AI</li>
-          <li>Color unlocks, minion spawn, simple VFX</li>
-        </ul>
-        <p>Face off against four bosses to restore color to the world. Quick prototype made just for fun and design practice.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/b9LmpJNrg3o?si=AlsLr_7awuonBWef" frameborder="0" allowfullscreen></iframe>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Simple Boss Fight</h3>
+            <div class="tags"><span class="tag">Boss Battle</span><span class="tag">Solo</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Solo action prototype: multi-phase boss battle</li>
+              <li>Custom damage, attack patterns, basic AI</li>
+              <li>Color unlocks, minion spawn, simple VFX</li>
+            </ul>
+            <p>Face off against four bosses to restore color to the world. Quick prototype made just for fun and design practice.</p>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/b9LmpJNrg3o?si=AlsLr_7awuonBWef" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Environment Design</h3>
-        <div class="tags"><span class="tag">Tech Art</span><span class="tag">Level Design</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Challenge: build a full environment from an asset pack</li>
-          <li>Level design, lighting, mood, and composition</li>
-        </ul>
-        <p>Used limited assets to create a full scene with atmosphere and story.</p>
-        <iframe class="yt-embed" src="https://www.youtube.com/embed/M19DEL_Vht0?si=SYyZnxmMHHeUzHbK" frameborder="0" allowfullscreen></iframe>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Environment Design</h3>
+            <div class="tags"><span class="tag">Tech Art</span><span class="tag">Level Design</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Challenge: build a full environment from an asset pack</li>
+              <li>Level design, lighting, mood, and composition</li>
+            </ul>
+            <p>Used limited assets to create a full scene with atmosphere and story.</p>
+            <iframe class="yt-embed" src="https://www.youtube.com/embed/M19DEL_Vht0?si=SYyZnxmMHHeUzHbK" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
       
       <div class="card">
-        <h3>Tower Defense Prototype</h3>
-        <div class="tags"><span class="tag">Tower Defense</span><span class="tag">Idle/Prototype</span><span class="tag">Unity</span></div>
-        <ul>
-          <li>Solo prototype: tap-to-kill, upgradeable tower</li>
-          <li>Designed health/damage scaling and wave logic</li>
-          <li>Planned as idle/auto-battler (unfinished)</li>
-        </ul>
-        <p>Defend the core, destroy enemy waves, and upgrade your tower’s abilities. Core gameplay and system all solo coded.</p>
-        <video controls><source src="videos/TowerDefencePrototype.mp4" type="video/mp4"></video>
+        <div class="card-inner">
+          <div class="card-front">
+            <h3>Tower Defense Prototype</h3>
+            <div class="tags"><span class="tag">Tower Defense</span><span class="tag">Idle/Prototype</span><span class="tag">Unity</span></div>
+            <ul>
+              <li>Solo prototype: tap-to-kill, upgradeable tower</li>
+              <li>Designed health/damage scaling and wave logic</li>
+              <li>Planned as idle/auto-battler (unfinished)</li>
+            </ul>
+            <p>Defend the core, destroy enemy waves, and upgrade your tower's abilities. Core gameplay and system all solo coded.</p>
+            <video controls preload="metadata" aria-label="Tower Defense Prototype gameplay demonstration">
+              <source src="videos/TowerDefencePrototype.mp4" type="video/mp4">
+              <p>Your browser doesn't support HTML5 video. <a href="videos/TowerDefencePrototype.mp4">Download the video</a> instead.</p>
+            </video>
+          </div>
+          <div class="card-back">
+            <h3>Technical Details</h3>
+            <p>Coming Soon</p>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -419,26 +381,7 @@
     </div>
   </section>
 
-  <script>
-    function copyEmail(event) {
-      // Prevent the default mailto link behavior
-      event.preventDefault();
-      
-      const email = 'jainbhavya051202@gmail.com';
-      
-      // Use the modern Navigator Clipboard API
-      navigator.clipboard.writeText(email).then(() => {
-        // Success feedback
-        alert('Email address copied to clipboard: ' + email);
-        
-        // Optionally, you can still try to open the mail client
-        window.location.href = 'mailto:' + email;
-      }, (err) => {
-        // Error feedback
-        alert('Could not copy email. Please manually copy: ' + email);
-      });
-    }
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
