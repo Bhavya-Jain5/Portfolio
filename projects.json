@@ -1,0 +1,307 @@
+[
+  {
+    "id": 1,
+    "title": "Crystal Heroes",
+    "tags": [
+      "Match-3",
+      "RPG",
+      "Steam",
+      "Professional"
+    ],
+    "bulletPoints": [
+      "Shipped a full match-3 combat RPG on Steam",
+      "Developed core gameplay mechanics, combat system, and UI/UX",
+      "Integrated complex progression and character upgrade systems"
+    ],
+    "description": "My contribution to a professional Match-3 Combat RPG shipped on Steam. I was responsible for bringing core game systems to life, ensuring a polished player experience from combat encounters to strategic progression and responsive UI.",
+    "links": [
+      {
+        "title": "🎮 Play on Steam",
+        "url": "https://store.steampowered.com/app/2714220/Crystal_Heroes/"
+      }
+    ],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/SXrVQ2xxHkk?si=nyRgCE-hBdJNINtH",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 2,
+    "title": "Soda Pack",
+    "tags": [
+      "Grid Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Professional project: Built core logic for studio release",
+      "Modular block spawn, designer-defined level flow",
+      "All game UI, animations, grid updates"
+    ],
+    "description": "Place multicolored blocks to clear cans on a conveyor. Custom content setup, smooth interaction, scaling difficulty.",
+    "links": [
+      {
+        "title": "🎮 Play Demo",
+        "url": "https://drive.google.com/file/d/1f-FlkU2Rxu_K2e3Tq67ghdXn_gugBtEI/view?usp=sharing"
+      }
+    ],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 3,
+    "title": "PlugMatch",
+    "tags": [
+      "Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Full rope-based puzzle game, shipped for a studio",
+      "Data-driven levels using ScriptableObjects",
+      "Designed and implemented all core gameplay & UI"
+    ],
+    "description": "A shipped professional title where I developed the core gameplay from the ground up. The fully data-driven system (using ScriptableObjects) empowered designers to create and balance new levels without writing a single line of code, accelerating production significantly.",
+    "links": [
+      {
+        "title": "📱 Play on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.serenico.labs.plug.match.puzzle.rope.link.game"
+      }
+    ],
+    "mediaType": "video",
+    "mediaSource": "videos/PlugMatch.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 4,
+    "title": "Runner with Level Editor",
+    "tags": [
+      "UGC",
+      "Prototype",
+      "Unity + Firebase"
+    ],
+    "bulletPoints": [
+      "Custom in-game level editor tool",
+      "Real-time level sharing via Firebase backend",
+      "Full runner mechanics and drag-drop UI"
+    ],
+    "description": "A complete User-Generated Content (UGC) proof-of-concept. I designed and built both the in-game level editor and the seamless Firebase backend, allowing a community of players to create, share, and play levels in real time.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/RunnerEditor.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 5,
+    "title": "Blackjack Multiplayer System",
+    "tags": [
+      "Multiplayer",
+      "Netcode",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Online Blackjack using Unity Netcode for GameObjects",
+      "Authoritative Server Logic & Client-Side Prediction",
+      "Optimized for dedicated or player-hosted servers"
+    ],
+    "description": "A robust multiplayer foundation built from scratch with Unity Netcode. This project proves my ability to handle complex networking challenges with authoritative server logic, ensuring a cheat-resistant and stable player experience ready for production.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/Blackjack.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 6,
+    "title": "Thieves Destiny",
+    "tags": [
+      "Game Jam Winner",
+      "Team",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Game jam winner – 1 week, team of 5",
+      "Developed player logic, block interactions, UI",
+      "Unique sky-path puzzle with limited placement"
+    ],
+    "description": "Guide a stunt-thief by building a path in the sky with jump pads, elevators, and tiles—win by smart placement.",
+    "links": [],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/p4aDTPQrNRA?si=ZRWXr3L42gQ4cRnK",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 7,
+    "title": "Tentaizu",
+    "tags": [
+      "Logic Puzzle",
+      "Solo",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Custom implementation of 7x7 \"hidden star\" puzzle",
+      "Number clues, unique solution logic",
+      "All UI, gameplay loop, and win detection"
+    ],
+    "description": "Inspired by Japanese celestial map puzzles. Find all 10 hidden stars using grid-based deduction and logic clues.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/Tentaizu.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 8,
+    "title": "Solitaire Jam",
+    "tags": [
+      "Card Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Custom level system via ScriptableObjects",
+      "Mobile-friendly, clean UI and auto-solve logic",
+      "Highly modular, built for expansion"
+    ],
+    "description": "Puzzle card sorter for mobile, with creative sorting rules and a flexible level system for rapid content iteration.",
+    "links": [
+      {
+        "title": "🎮 Play Demo",
+        "url": "https://drive.google.com/file/d/1Osq77hL3d_KvNaTfVyh1Kx7XtRA-CnCr/view?usp=sharing"
+      }
+    ],
+    "mediaType": "video",
+    "mediaSource": "videos/SolitaireJam.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 9,
+    "title": "15 Chinese Soldiers",
+    "tags": [
+      "Narrative Action",
+      "Game Jam",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Team project (2 weeks, college jam)",
+      "Gameplay programming, player logic, AI dialog system",
+      "Story-driven, narrative twist on action gameplay"
+    ],
+    "description": "Survive a trippy drug-fueled zombie apocalypse… or is it? A jam game blending reality, hallucination, and AI-driven story.",
+    "links": [],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/XhwYlf5VZlM?si=fAzsloj5x_i4KULb",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 10,
+    "title": "Falling Block",
+    "tags": [
+      "Endless Runner",
+      "Solo",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Optimized block dropper, inspired by community tutorials",
+      "Shop system, unlockable space/asteroid themes",
+      "Procedural spawn, scaling speed and challenge"
+    ],
+    "description": "Dodge falling blocks, collect coins, and unlock new looks. Simple, addictive, endless runner built from scratch.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/FallingBlock.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 11,
+    "title": "Grapple Up",
+    "tags": [
+      "Endless Swinger",
+      "Mobile",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Endless \"Spiderman\" rope-swing runner",
+      "3500+ downloads on Play Store (college project)",
+      "Player logic, shop system, game loop/UX"
+    ],
+    "description": "Swing through city skylines, avoid falling, and unlock new characters. Built as a team, published, and got real user feedback!",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/GrappleUp.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 12,
+    "title": "Pako Forever Clone",
+    "tags": [
+      "Arcade Clone",
+      "Jam",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Remake of hit game Pako Forever (arcade chase)",
+      "Twist: skateboarder + zombies instead of cars",
+      "All gameplay, enemy, and movement logic"
+    ],
+    "description": "Chase, dodge, and survive waves of zombies with unique player twists. Fast prototype, inspired by real-world hit.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/PakoForeverClone.mp4",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 13,
+    "title": "Simple Boss Fight",
+    "tags": [
+      "Boss Battle",
+      "Solo",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Solo action prototype: multi-phase boss battle",
+      "Custom damage, attack patterns, basic AI",
+      "Color unlocks, minion spawn, simple VFX"
+    ],
+    "description": "Face off against four bosses to restore color to the world. Quick prototype made just for fun and design practice.",
+    "links": [],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/b9LmpJNrg3o?si=AlsLr_7awuonBWef",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 14,
+    "title": "Environment Design",
+    "tags": [
+      "Tech Art",
+      "Level Design",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Challenge: build a full environment from an asset pack",
+      "Level design, lighting, mood, and composition"
+    ],
+    "description": "Used limited assets to create a full scene with atmosphere and story.",
+    "links": [],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/M19DEL_Vht0?si=SYyZnxmMHHeUzHbK",
+    "technicalDetails": "Coming Soon"
+  },
+  {
+    "id": 15,
+    "title": "Tower Defense Prototype",
+    "tags": [
+      "Tower Defense",
+      "Idle/Prototype",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Solo prototype: tap-to-kill, upgradeable tower",
+      "Designed health/damage scaling and wave logic",
+      "Planned as idle/auto-battler (unfinished)"
+    ],
+    "description": "Defend the core, destroy enemy waves, and upgrade your tower's abilities. Core gameplay and system all solo coded.",
+    "links": [],
+    "mediaType": "video",
+    "mediaSource": "videos/TowerDefencePrototype.mp4",
+    "technicalDetails": "Coming Soon"
+  }
+]

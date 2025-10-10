@@ -1,3 +1,6 @@
+// Portfolio data and functionality
+let projects = [];
+
 function copyEmail(event) {
   // Prevent the default mailto link behavior
   event.preventDefault();
@@ -18,8 +21,6 @@ function copyEmail(event) {
     showNotification('Could not copy email. Please manually copy: ' + email, 'error');
   });
 }
-
-
 
 function showNotification(message, type) {
   // Create notification element
@@ -57,8 +58,95 @@ function showNotification(message, type) {
   }, 3000);
 }
 
-// Card flip functionality
-document.addEventListener('DOMContentLoaded', function() {
+// Load projects from JSON
+async function loadProjects() {
+  try {
+    const response = await fetch('projects.json');
+    if (!response.ok) {
+      throw new Error('Failed to load projects.json');
+    }
+    projects = await response.json();
+    renderProjects();
+  } catch (error) {
+    console.error('Error loading projects:', error);
+    showNotification('Error loading projects. Please ensure projects.json exists.', 'error');
+  }
+}
+
+// Render projects dynamically
+function renderProjects() {
+  const projectGrid = document.querySelector('.project-grid');
+  if (!projectGrid) return;
+
+  projectGrid.innerHTML = '';
+
+  projects.forEach(project => {
+    const projectCard = createProjectCard(project);
+    projectGrid.appendChild(projectCard);
+  });
+
+  // Initialize card functionality after rendering
+  initializeCardFunctionality();
+}
+
+// Create a project card element
+function createProjectCard(project) {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const tagsHtml = project.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('');
+  
+  const bulletPointsHtml = project.bulletPoints.map(point => `<li>${escapeHtml(point)}</li>`).join('');
+  
+  const linksHtml = project.links.map(link => 
+    `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.title)}</a>`
+  ).join('');
+
+  let mediaHtml = '';
+  if (project.mediaSource) {
+    if (project.mediaType === 'video') {
+      mediaHtml = `
+        <video controls preload="metadata" aria-label="${escapeHtml(project.title)} demonstration">
+          <source src="${escapeHtml(project.mediaSource)}" type="video/mp4">
+          <p>Your browser doesn't support HTML5 video. <a href="${escapeHtml(project.mediaSource)}">Download the video</a> instead.</p>
+        </video>
+      `;
+    } else if (project.mediaType === 'iframe') {
+      mediaHtml = `<iframe class="yt-embed" src="${escapeHtml(project.mediaSource)}" frameborder="0" allowfullscreen></iframe>`;
+    }
+  }
+
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="card-front">
+        <h3>${escapeHtml(project.title)}</h3>
+        <div class="tags">${tagsHtml}</div>
+        <ul>
+          ${bulletPointsHtml}
+        </ul>
+        <p>${escapeHtml(project.description)}</p>
+        ${linksHtml ? `<div class="project-links">${linksHtml}</div>` : ''}
+        ${mediaHtml}
+      </div>
+      <div class="card-back">
+        <h3>Technical Details</h3>
+        <p>${escapeHtml(project.technicalDetails || 'Coming Soon')}</p>
+      </div>
+    </div>
+  `;
+
+  return card;
+}
+
+// Escape HTML to prevent XSS
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Initialize card functionality (flip, height adjustment)
+function initializeCardFunctionality() {
   const cards = document.querySelectorAll('.card');
   
   // First, let the page load and then lock the row heights
@@ -136,4 +224,9 @@ document.addEventListener('DOMContentLoaded', function() {
       card.classList.toggle('flipped');
     });
   });
+}
+
+// Initialize the portfolio when the page loads
+document.addEventListener('DOMContentLoaded', function() {
+  loadProjects();
 });
