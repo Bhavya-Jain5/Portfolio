@@ -87,13 +87,11 @@ h2.section-title {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   column-gap: 1rem;
-  row-gap: 3rem; /* Increased for better row spacing */
+  row-gap: 2rem; /* Reduced for better spacing */
   margin-bottom: 4rem;
-  transform: scale(0.75);
-  transform-origin: top center;
 }
 .card {
-  min-height: 500px; /* Minimum height for consistency */
+  min-height: 400px; /* Reduced height for better fit */
 }
 .card {
   background: #27334d;
