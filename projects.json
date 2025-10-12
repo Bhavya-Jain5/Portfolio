@@ -9,11 +9,11 @@
       "Professional"
     ],
     "bulletPoints": [
-      "Shipped a full match-3 combat RPG on Steam",
-      "Developed core gameplay mechanics, combat system, and UI/UX",
-      "Integrated complex progression and character upgrade systems"
+      "Built the event-driven combat logic that connected the match-3 grid to character stats, abilities, and UI, forming the core of the player experience.",
+      "Designed and implemented a hybrid data system using Excel for designer-friendly balancing and ScriptableObjects for high-performance runtime data.",
+      "Engineered the save/load architecture, integrating with Steam Cloud to manage player progression and in-game purchases securely."
     ],
-    "description": "My contribution to a professional Match-3 Combat RPG shipped on Steam. I was responsible for bringing core game systems to life, ensuring a polished player experience from combat encounters to strategic progression and responsive UI.",
+    "description": "As a core systems programmer on this shipped Steam RPG, I architected the entire data pipeline for character progression, items, and enemy balancing. My primary focus was creating a system that empowered our design team to balance the game's complex economy in real-time without engineering support, dramatically speeding up our iteration cycle.",
     "links": [
       {
         "title": "🎮 Play on Steam",
@@ -22,7 +22,7 @@
     ],
     "mediaType": "iframe",
     "mediaSource": "https://www.youtube.com/embed/SXrVQ2xxHkk?si=nyRgCE-hBdJNINtH",
-    "technicalDetails": "Coming Soon"
+    "technicalDetails": "Challenge: The initial design used ScriptableObjects exclusively for all game data. While this worked for prototyping, it created a significant bottleneck for our design team, who found it slow and difficult to manage balancing for hundreds of items and characters directly within the Unity editor.\n\nSolution: I engineered a more robust, designer-centric pipeline. I wrote a system that, on game launch, would parse all balancing data from a shared Excel spreadsheet—a tool our designers were already experts in. This data was then used to populate the ScriptableObjects at runtime. Player-specific data, like character upgrades and inventory, was then managed by these objects and serialized for Steam Cloud saves.\n\nOutcome: This hybrid approach decoupled our design and engineering workflows. Designers could now balance the entire game economy independently in a familiar tool, while the game still benefited from the performance and structure of a ScriptableObject-based architecture at runtime. It was a critical optimization that significantly improved our team's efficiency."
   },
   {
     "id": 2,
