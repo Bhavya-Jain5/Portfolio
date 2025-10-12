@@ -89,6 +89,8 @@ h2.section-title {
   column-gap: 1rem;
   row-gap: 3rem; /* Increased for better row spacing */
   margin-bottom: 4rem;
+  transform: scale(0.75);
+  transform-origin: top center;
 }
 .card {
   min-height: 500px; /* Minimum height for consistency */
