@@ -102,3 +102,7 @@ logs
 admin.html
 admin.css
 admin.js
+
+# Local testing files (keep private)
+index-local.html
+script-local.js

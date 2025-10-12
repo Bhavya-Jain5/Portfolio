@@ -73,6 +73,7 @@ async function loadProjects() {
   }
 }
 
+
 // Render projects dynamically
 function renderProjects() {
   const projectGrid = document.querySelector('.project-grid');
@@ -127,15 +128,57 @@ function createProjectCard(project) {
         <p>${escapeHtml(project.description)}</p>
         ${linksHtml ? `<div class="project-links">${linksHtml}</div>` : ''}
         ${mediaHtml}
+        <button class="view-details-btn" onclick="toggleCard(this)">Technical Details</button>
       </div>
       <div class="card-back">
+        <button class="back-btn" onclick="toggleCard(this)">←</button>
         <h3>Technical Details</h3>
-        <p>${escapeHtml(project.technicalDetails || 'Coming Soon')}</p>
+        ${renderTechnicalDetails(project.technicalDetails)}
       </div>
     </div>
   `;
 
   return card;
+}
+
+// Render technical details with proper structure
+function renderTechnicalDetails(technicalDetails) {
+  if (typeof technicalDetails === 'object' && technicalDetails !== null) {
+    // New object format with challenge, solution, outcome
+    let html = '';
+    
+    if (technicalDetails.challenge) {
+      html += `
+        <div class="technical-section">
+          <h4 class="technical-heading">Challenge:</h4>
+          <p class="technical-text">${escapeHtml(technicalDetails.challenge)}</p>
+        </div>
+      `;
+    }
+    
+    if (technicalDetails.solution) {
+      html += `
+        <div class="technical-section">
+          <h4 class="technical-heading">Solution:</h4>
+          <p class="technical-text">${escapeHtml(technicalDetails.solution)}</p>
+        </div>
+      `;
+    }
+    
+    if (technicalDetails.outcome) {
+      html += `
+        <div class="technical-section">
+          <h4 class="technical-heading">Outcome:</h4>
+          <p class="technical-text">${escapeHtml(technicalDetails.outcome)}</p>
+        </div>
+      `;
+    }
+    
+    return html;
+  } else {
+    // Legacy string format or "Coming Soon"
+    return `<p class="technical-text">${escapeHtml(technicalDetails || 'Coming Soon')}</p>`;
+  }
 }
 
 // Escape HTML to prevent XSS
@@ -145,7 +188,23 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// Initialize card functionality (flip, height adjustment)
+// Toggle card flip functionality
+function toggleCard(button) {
+  const card = button.closest('.card');
+  card.classList.toggle('flipped');
+  
+  // Update the main button text (not the back button)
+  const mainButton = card.querySelector('.view-details-btn');
+  if (mainButton) {
+    if (card.classList.contains('flipped')) {
+      mainButton.textContent = 'Back to Overview';
+    } else {
+      mainButton.textContent = 'Technical Details';
+    }
+  }
+}
+
+// Initialize card functionality (height adjustment only)
 function initializeCardFunctionality() {
   const cards = document.querySelectorAll('.card');
   
@@ -196,34 +255,6 @@ function initializeCardFunctionality() {
       });
     });
   }, 100); // Small delay to ensure all content is loaded
-  
-  cards.forEach(card => {
-    card.addEventListener('click', function(event) {
-      // Check if the click target is an interactive element
-      const interactiveElements = ['A', 'BUTTON', 'VIDEO', 'IFRAME'];
-      const target = event.target;
-      
-      // Check if the clicked element or any parent is interactive
-      let isInteractive = false;
-      let currentElement = target;
-      
-      while (currentElement && currentElement !== card) {
-        if (interactiveElements.includes(currentElement.tagName)) {
-          isInteractive = true;
-          break;
-        }
-        currentElement = currentElement.parentElement;
-      }
-      
-      // If it's an interactive element, don't flip
-      if (isInteractive) {
-        return;
-      }
-      
-      // Toggle flipped state
-      card.classList.toggle('flipped');
-    });
-  });
 }
 
 // Initialize the portfolio when the page loads

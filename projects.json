@@ -1,5 +1,57 @@
 [
   {
+    "id": 18,
+    "title": "Blocky Number's Level builder and Tools",
+    "tags": [
+      "Tools Development",
+      "Editor Scripting",
+      "Production Pipeline",
+      "Workflow Automation"
+    ],
+    "bulletPoints": [
+      "Developed a full-featured, in-Unity voxel editor with an intuitive UI, multi-layer support, and a stroke-based undo/redo system.",
+      "Engineered a robust export pipeline that automatically generated 'plug-and-play' level assets, ready to be dropped directly into the game's database with no extra setup.",
+      "Implemented a camera culling-based visibility system for the editor, allowing for the smooth, real-time editing of levels with thousands of objects."
+    ],
+    "description": "I architected and built a complete, in-engine 3D level creation pipeline to replace a slow, external-software-based workflow. This suite of custom Unity editor tools, including a voxel-based level editor and a legacy data migration utility, was designed from the ground up to dramatically accelerate the content creation process for our art and design teams.",
+    "links": [],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/bZgi_Lj3-Uw?si=2vXRfUSTvQeXbLui",
+    "technicalDetails": {
+      "challenge": "The studio's original workflow required artists to build levels as individual cubes in external 3D software like Blender or Maya, which was a significant production bottleneck. This process was slow, error-prone, and gave our game designers no direct control over level creation.",
+      "solution": "I built an end-to-end production pipeline directly within the Unity Editor. The core is a custom voxel editor that allows designers to 'paint' 3D levels layer-by-layer. For performance, I implemented a camera culling system that assigns layers to Unity's culling masks, which is far more efficient than activating/deactivating thousands of GameObjects. The pipeline also includes a robust exporter that creates level-specific materials to prevent asset conflicts and a migration tool to automatically convert old levels to the new format.",
+      "outcome": "This tool suite completely revolutionized the studio's content pipeline, reducing the time to create a new level from days to minutes. The exporter generated truly 'plug-and-play' assets; a designer could build a level, export it, and see it in the game moments later with zero manual variable assignment or engineering support required. This created a scalable, professional workflow that was critical to the project's success."
+    }
+  },
+  {
+    "id": 17,
+    "title": "Blocky Numbers",
+    "tags": [
+      "3D Puzzle",
+      "Voxel Art",
+      "Performance Optimization"
+    ],
+    "bulletPoints": [
+      "Re-architected the core game progression from an open-world concept to a scalable, chapter-based system.",
+      "Implemented a layered progression and smart camera system to make complex 3D puzzles feel intuitive and easy to navigate on mobile.",
+      "Developed a highly optimized object pooling system to ensure smooth, 60fps gameplay with thousands of on-screen blocks."
+    ],
+    "description": "I led the technical overhaul of this 3D puzzle game, transforming it from an open-world prototype into a structured, level-based commercial product. I was responsible for re-architecting the core gameplay loop, implementing a new chapter-based progression system, and significantly upgrading the game's visual polish and performance.",
+    "links": [
+      {
+        "title": "📱 Play On App Store",
+        "url": "https://apps.apple.com/in/app/blocky-numbers/id6740585892"
+      }
+    ],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/qdeTu1XZyTE?si=41ZeLWOsyiz3aaP5",
+    "technicalDetails": {
+      "challenge": "The initial prototype was an unstructured 'open-world' coloring experience with a slow, inefficient art pipeline that required artists to work in external 3D software. My challenge was to re-imagine the project as a scalable, level-based mobile game with a much faster production workflow and a higher degree of visual polish.",
+      "solution": "I rebuilt the game's foundation around a new, chapter-based progression system. To solve the core UX problem of navigating 3D puzzles on a small screen, I architected a layered reveal system with an intelligent camera that automatically adjusts its position while preserving player control. For performance, I implemented a robust object pooling system that eliminated runtime memory allocation, allowing for massive, complex puzzles to run smoothly.",
+      "outcome": "This architectural overhaul was a success, turning the project into a commercially viable and highly polished mobile game. The new level-based structure created a much more engaging and goal-oriented experience for players. The performance optimizations ensured the game could handle visually complex models on a wide range of devices, directly contributing to its quality and marketability."
+    }
+  },
+  {
     "id": 1,
     "title": "Crystal Heroes (Match 3 RPG Game)",
     "tags": [
@@ -22,55 +74,40 @@
     ],
     "mediaType": "iframe",
     "mediaSource": "https://www.youtube.com/embed/SXrVQ2xxHkk?si=nyRgCE-hBdJNINtH",
-    "technicalDetails": "Challenge: The initial design used ScriptableObjects exclusively for all game data. While this worked for prototyping, it created a significant bottleneck for our design team, who found it slow and difficult to manage balancing for hundreds of items and characters directly within the Unity editor.\n\nSolution: I engineered a more robust, designer-centric pipeline. I wrote a system that, on game launch, would parse all balancing data from a shared Excel spreadsheet—a tool our designers were already experts in. This data was then used to populate the ScriptableObjects at runtime. Player-specific data, like character upgrades and inventory, was then managed by these objects and serialized for Steam Cloud saves.\n\nOutcome: This hybrid approach decoupled our design and engineering workflows. Designers could now balance the entire game economy independently in a familiar tool, while the game still benefited from the performance and structure of a ScriptableObject-based architecture at runtime. It was a critical optimization that significantly improved our team's efficiency."
+    "technicalDetails": {
+      "challenge": "The initial design used ScriptableObjects exclusively for all game data. While this worked for prototyping, it created a significant bottleneck for our design team, who found it slow and difficult to manage balancing for hundreds of items and characters directly within the Unity editor.",
+      "solution": "I engineered a more robust, designer-centric pipeline. I wrote a system that, on game launch, would parse all balancing data from a shared Excel spreadsheet—a tool our designers were already experts in. This data was then used to populate the ScriptableObjects at runtime. Player-specific data, like character upgrades and inventory, was then managed by these objects and serialized for Steam Cloud saves.",
+      "outcome": "This hybrid approach decoupled our design and engineering workflows. Designers could now balance the entire game economy independently in a familiar tool, while the game still benefited from the performance and structure of a ScriptableObject-based architecture at runtime. It was a critical optimization that significantly improved our team's efficiency."
+    }
   },
   {
-    "id": 2,
-    "title": "Soda Pack",
+    "id": 16,
+    "title": "Spool Drop",
     "tags": [
-      "Grid Puzzle",
-      "Professional",
-      "Unity"
+      "Puzzle Game",
+      "AI & Algorithms",
+      "Custom Physics",
+      "Game Feel"
     ],
     "bulletPoints": [
-      "Professional project: Built core logic for studio release",
-      "Modular block spawn, designer-defined level flow",
-      "All game UI, animations, grid updates"
+      "Designed and implemented a complex move evaluation AI with a scoring algorithm and an",
+      "Built a custom spring-mass physics simulation from scratch for dynamic chain barriers that reacted realistically to player interactions.",
+      "Architected the entire level data pipeline using ScriptableObjects for rapid iteration on puzzles, goals, and unique gameplay mechanics."
     ],
-    "description": "Place multicolored blocks to clear cans on a conveyor. Custom content setup, smooth interaction, scaling difficulty.",
+    "description": "On this professionally shipped mobile puzzle game, I architected the core gameplay loop and the advanced systems that drove its unique feel. I moved beyond simple sorting logic to implement a sophisticated move evaluation AI and a custom physics engine for dynamic environmental reactions, creating a deeply strategic and visually satisfying player experience.",
     "links": [
       {
-        "title": "🎮 Play Demo",
-        "url": "https://drive.google.com/file/d/1f-FlkU2Rxu_K2e3Tq67ghdXn_gugBtEI/view?usp=sharing"
+        "title": "📱 Play On App Store",
+        "url": "https://apps.apple.com/in/app/rope-sort-sortem-all/id6738644067"
       }
     ],
     "mediaType": "iframe",
-    "mediaSource": "https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy",
-    "technicalDetails": "Coming Soon"
-  },
-  {
-    "id": 3,
-    "title": "PlugMatch",
-    "tags": [
-      "Puzzle",
-      "Professional",
-      "Unity"
-    ],
-    "bulletPoints": [
-      "Full rope-based puzzle game, shipped for a studio",
-      "Data-driven levels using ScriptableObjects",
-      "Designed and implemented all core gameplay & UI"
-    ],
-    "description": "A shipped professional title where I developed the core gameplay from the ground up. The fully data-driven system (using ScriptableObjects) empowered designers to create and balance new levels without writing a single line of code, accelerating production significantly.",
-    "links": [
-      {
-        "title": "📱 Play on Google Play",
-        "url": "https://play.google.com/store/apps/details?id=com.serenico.labs.plug.match.puzzle.rope.link.game"
-      }
-    ],
-    "mediaType": "video",
-    "mediaSource": "videos/PlugMatch.mp4",
-    "technicalDetails": "Coming Soon"
+    "mediaSource": "https://www.youtube.com/embed/8My2c83Iaho?si=FZDV3jsBjGirNOF6",
+    "technicalDetails": {
+      "challenge": "The market for sorting puzzles is crowded, so the goal was to create a game that felt more intelligent and physically real than its competitors. The key technical challenges were to build an AI that could prevent players from getting stuck in frustrating loops, and to create environmental elements that felt tangible and dynamic, not static.",
+      "solution": "Instead of simple move validation, I built a sophisticated evaluation system that scored every potential move based on its strategic value, prioritizing actions that led to a more organized game state. To prevent frustrating back-and-forth moves, I implemented an 'anti-bounce' memory system. For the environmental elements, I wrote a complete spring-mass physics simulation for the chain barriers, allowing them to react, jiggle, and break apart with satisfying, realistic motion.",
+      "outcome": "The move evaluation AI was a huge success, creating a more strategic and less frustrating experience that guided players toward satisfying solutions. The custom physics for the barriers added a level of polish and dynamic feedback rarely seen in the genre. These systems were key contributors to the game's high-quality feel and successful launch on the App Store."
+    }
   },
   {
     "id": 4,
@@ -81,15 +118,19 @@
       "Unity + Firebase"
     ],
     "bulletPoints": [
-      "Custom in-game level editor tool",
-      "Real-time level sharing via Firebase backend",
-      "Full runner mechanics and drag-drop UI"
+      "Architected a robust save/load system to serialize player-created levels into a JSON format, persisting data between sessions.",
+      "Designed a flexible data structure to represent all player-placed objects, capturing their type, configuration, and sequence.",
+      "Implemented the complete level reconstruction logic, dynamically instantiating prefabs from the saved data to rebuild levels for gameplay."
     ],
-    "description": "A complete User-Generated Content (UGC) proof-of-concept. I designed and built both the in-game level editor and the seamless Firebase backend, allowing a community of players to create, share, and play levels in real time.",
+    "description": "This project was a deep dive into systems architecture, focused on building a complete User-Generated Content (UGC) platform from the ground up. I designed and implemented the in-game level editor and the core serialization pipeline that allows players to create, save, and load their own custom levels, enabling endless replayability.",
     "links": [],
     "mediaType": "video",
     "mediaSource": "videos/RunnerEditor.mp4",
-    "technicalDetails": "Coming Soon"
+    "technicalDetails": {
+      "challenge": "The primary goal was to move beyond static, pre-made levels and empower players with creative tools. The core technical challenge was to design a system that could capture complex, user-defined level layouts and serialize them into a persistent, shareable format that could be reliably loaded back into the game.",
+      "solution": "I architected a complete UGC pipeline managed by a centralized save manager. Player-created levels are represented as an ordered list of platform objects, each with its own type and configuration. Upon saving, the system converts this list into a simple, human-readable string which is then serialized into a JSON file and stored on the device. When loading a level, the system reads the JSON, parses the string data, and reconstructs the level in the correct sequence by instantiating the corresponding prefabs.",
+      "outcome": "This architecture successfully provides a complete, end-to-end UGC loop. Players can intuitively design, name, and save their creations, and the game can load them for others to play. The choice of a string-based JSON format was a pragmatic decision for this prototype, prioritizing simplicity and debuggability. A production version would evolve this to a more performant binary serialization to support a massive scale of user-generated content."
+    }
   },
   {
     "id": 5,
@@ -100,15 +141,103 @@
       "Unity"
     ],
     "bulletPoints": [
-      "Online Blackjack using Unity Netcode for GameObjects",
-      "Authoritative Server Logic & Client-Side Prediction",
-      "Optimized for dedicated or player-hosted servers"
+      "Architected a server backend that managed multiple, isolated game loops on a single instance.",
+      "Developed a state management system to handle hundreds of concurrent Blackjack sessions without data conflicts.",
+      "Used Unity Netcode for GameObjects for the client-server communication layer."
     ],
-    "description": "A robust multiplayer foundation built from scratch with Unity Netcode. This project proves my ability to handle complex networking challenges with authoritative server logic, ensuring a cheat-resistant and stable player experience ready for production.",
+    "description": "This project was an architectural R&D initiative to drastically reduce server costs for the studio's live poker games. I designed and built a proof-of-concept for a multi-instance server capable of running hundreds of concurrent, independent game sessions, a significant upgrade from our existing one-server-per-game model.",
     "links": [],
     "mediaType": "video",
     "mediaSource": "videos/Blackjack.mp4",
-    "technicalDetails": "Coming Soon"
+    "technicalDetails": {
+      "challenge": "The studio's existing poker games required a dedicated server instance for each match. This was becoming financially unsustainable as the player base grew, creating a direct threat to the games' profitability.",
+      "solution": "I designed a scalable, multi-instance architecture controlled by a global 'Server Manager.' When a new game session was needed, the manager would dynamically instantiate a shared Network Manager prefab on both the server and the relevant clients. This manager would then spawn a server-authoritative 'Backend Manager' to handle game logic and a 'Frontend Manager' on each client for UI. The system efficiently pooled players into available game sessions, each identified by a unique ID to ensure data was perfectly isolated.",
+      "outcome": "The proof-of-concept was a success. The architecture I designed was subsequently adopted and implemented by another developer for the studio's live poker titles, validating the design and successfully solving the client's server cost issues."
+    }
+  },
+  {
+    "id": 3,
+    "title": "Plug Match",
+    "tags": [
+      "Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Developed a procedural tube mesh renderer from scratch using cubic Bézier curves to create dynamic, satisfying wire physics.",
+      "Implemented a complex puzzle validation system to support special gameplay mechanics like trigger switches, teleporters, and color-changing cells.",
+      "Architected the level data pipeline using ScriptableObjects to give designers a fast, intuitive workflow for creating and balancing hundreds of puzzles."
+    ],
+    "description": "In this professionally shipped mobile puzzle game, my primary focus was on 'game feel' and the player experience. I went beyond the core logic to architect the key visual systems, including a dynamic, procedural wire mesh renderer that provided satisfying, tactile feedback for every player interaction.",
+    "links": [
+      {
+        "title": "📱 Play on Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.serenico.labs.plug.match.puzzle.rope.link.game"
+      }
+    ],
+    "mediaType": "video",
+    "mediaSource": "videos/PlugMatch.mp4",
+    "technicalDetails": {
+      "challenge": "The core 'connect the plugs' gameplay was simple, which meant the project's success depended entirely on how satisfying the interaction felt. A standard line renderer looked flat and lifeless. The challenge was to create a dynamic wire system that felt tangible, responsive, and visually rewarding.",
+      "solution": "I built a custom wire-rendering system that procedurally generated a tube mesh in real-time. The system used a 4-point cubic Bézier curve to calculate the wire's path, allowing for realistic sag and S-curve variations. To handle the 'lit up' state on completion, I manipulated shader properties directly to animate the wire's emissive glow, which was far more performant than material swapping. The result was a system that was both visually impressive and highly optimized for mobile.",
+      "outcome": "This focus on technical artistry was a key factor in the game's final polish. The custom wire system provided a level of tactile, visual feedback that made solving puzzles feel incredibly satisfying for the player. The data-driven level architecture also allowed our design team to iterate rapidly, producing a large volume of high-quality content for the shipped product."
+    }
+  },
+  {
+    "id": 8,
+    "title": "Solitaire Jam",
+    "tags": [
+      "Card Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Shipped a complete, feature-rich mobile title for a professional studio, from initial architecture to final App Store release.",
+      "Designed a fully data-driven level and rules system using ScriptableObjects, allowing for rapid content iteration and balancing.",
+      "Architected a comprehensive, multi-step undo system capable of rolling back complex game states, including card merges."
+    ],
+    "description": "As a core programmer on this professionally shipped title for Serenico Labs, I was responsible for architecting the entire gameplay system from the ground up. My focus was on building a highly polished and architecturally robust game, implementing advanced features like a multi-step undo system and an intelligent auto-merge algorithm to create a best-in-class player experience for the App Store release.",
+    "links": [
+      {
+        "title": "📱 Play On App Store",
+        "url": "https://apps.apple.com/in/app/solitaire-jam-collectem-all/id6739200487"
+      }
+    ],
+    "mediaType": "video",
+    "mediaSource": "videos/SolitaireJam.mp4",
+    "technicalDetails": {
+      "challenge": "For this commercial release, the challenge was to elevate a classic card game with modern, premium features. This required building a highly stable, maintainable, and polished product, including architecting an advanced undo system that could handle complex, multi-step player actions without fail.",
+      "solution": "I built the game on a modular, data-driven foundation using ScriptableObjects for all level and rule definitions, which allowed our team to rapidly iterate on content. The standout feature was the undo system; I designed a MoveRecord class that captured not just the card moved, but also any consequential state changes, like automatic merges. This allowed for a perfect, multi-step rollback of the game state, ensuring a frustration-free player experience.",
+      "outcome": "The robust architecture resulted in a highly polished and stable game that was successfully shipped to the App Store. The data-driven workflow was critical to meeting production deadlines, and advanced features like the intelligent auto-merge and the comprehensive undo system were key differentiators that contributed to a high-quality player experience."
+    }
+  },
+  {
+    "id": 2,
+    "title": "Soda Pack",
+    "tags": [
+      "Grid Puzzle",
+      "Professional",
+      "Unity"
+    ],
+    "bulletPoints": [
+      "Developed the central spawning logic, driven by ScriptableObjects to give designers full control over level parameters without touching code.",
+      "Engineered a progressive unlock system that introduced new gameplay mechanics based on player collection milestones.",
+      "Implemented a robust object pooling system that pre-allocated all level assets to eliminate runtime garbage collection, ensuring smooth performance on all devices."
+    ],
+    "description": "As the core systems programmer for this shipped mobile title, I architected and implemented the procedural level generation system. My primary achievement was designing a flexible, data-driven engine that could generate endless, non-repetitive puzzle scenarios while maintaining a rock-solid frame rate, solving a critical design and performance bottleneck.",
+    "links": [
+      {
+        "title": "📱 Play On App Store",
+        "url": "https://apps.apple.com/in/app/soda-pack/id6740762084"
+      }
+    ],
+    "mediaType": "iframe",
+    "mediaSource": "https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy",
+    "technicalDetails": {
+      "challenge": "The game's design required hundreds of cans per level, making manual placement a massive bottleneck for the design team. Furthermore, the high frequency of spawning and despawning cans posed a significant performance risk on mobile devices due to potential garbage collection spikes and frame drops.",
+      "solution": "I built a robust procedural generation system controlled by a central spawning manager. The entire process was driven by data-only ScriptableObjects, empowering designers to define color palettes, create unlock rules, and set spawn probabilities. To solve the performance challenge, I implemented an object pooling pattern. The system pre-instantiates every can needed for the level at initialization and stores them in a queue. During gameplay, a runtime coroutine efficiently activates and deactivates these pooled objects rather than using expensive object creation and destruction calls.",
+      "outcome": "This dual-system approach was a major success. It completely eliminated the need for manual level sequencing, giving our designers high-level creative control to rapidly iterate on the game's pacing. Crucially, the object pooling architecture resulted in zero runtime memory allocation from the spawning system, delivering a consistently smooth gameplay experience for the player, even in later levels with over 800 active objects."
+    }
   },
   {
     "id": 6,
@@ -146,30 +275,6 @@
     "links": [],
     "mediaType": "video",
     "mediaSource": "videos/Tentaizu.mp4",
-    "technicalDetails": "Coming Soon"
-  },
-  {
-    "id": 8,
-    "title": "Solitaire Jam",
-    "tags": [
-      "Card Puzzle",
-      "Professional",
-      "Unity"
-    ],
-    "bulletPoints": [
-      "Custom level system via ScriptableObjects",
-      "Mobile-friendly, clean UI and auto-solve logic",
-      "Highly modular, built for expansion"
-    ],
-    "description": "Puzzle card sorter for mobile, with creative sorting rules and a flexible level system for rapid content iteration.",
-    "links": [
-      {
-        "title": "🎮 Play Demo",
-        "url": "https://drive.google.com/file/d/1Osq77hL3d_KvNaTfVyh1Kx7XtRA-CnCr/view?usp=sharing"
-      }
-    ],
-    "mediaType": "video",
-    "mediaSource": "videos/SolitaireJam.mp4",
     "technicalDetails": "Coming Soon"
   },
   {
