@@ -81,32 +81,31 @@
     }
   },
   {
-    "id": 16,
-    "title": "Spool Drop",
+    "id": 2,
+    "title": "Soda Pack",
     "tags": [
-      "Puzzle Game",
-      "AI & Algorithms",
-      "Custom Physics",
-      "Game Feel"
+      "Grid Puzzle",
+      "Professional",
+      "Unity"
     ],
     "bulletPoints": [
-      "Designed and implemented a complex move evaluation AI with a scoring algorithm and an",
-      "Built a custom spring-mass physics simulation from scratch for dynamic chain barriers that reacted realistically to player interactions.",
-      "Architected the entire level data pipeline using ScriptableObjects for rapid iteration on puzzles, goals, and unique gameplay mechanics."
+      "Developed the central spawning logic, driven by ScriptableObjects to give designers full control over level parameters without touching code.",
+      "Engineered a progressive unlock system that introduced new gameplay mechanics based on player collection milestones.",
+      "Implemented a robust object pooling system that pre-allocated all level assets to eliminate runtime garbage collection, ensuring smooth performance on all devices."
     ],
-    "description": "On this professionally shipped mobile puzzle game, I architected the core gameplay loop and the advanced systems that drove its unique feel. I moved beyond simple sorting logic to implement a sophisticated move evaluation AI and a custom physics engine for dynamic environmental reactions, creating a deeply strategic and visually satisfying player experience.",
+    "description": "As the core systems programmer for this shipped mobile title, I architected and implemented the procedural level generation system. My primary achievement was designing a flexible, data-driven engine that could generate endless, non-repetitive puzzle scenarios while maintaining a rock-solid frame rate, solving a critical design and performance bottleneck.",
     "links": [
       {
         "title": "📱 Play On App Store",
-        "url": "https://apps.apple.com/in/app/rope-sort-sortem-all/id6738644067"
+        "url": "https://apps.apple.com/in/app/soda-pack/id6740762084"
       }
     ],
     "mediaType": "iframe",
-    "mediaSource": "https://www.youtube.com/embed/8My2c83Iaho?si=FZDV3jsBjGirNOF6",
+    "mediaSource": "https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy",
     "technicalDetails": {
-      "challenge": "The market for sorting puzzles is crowded, so the goal was to create a game that felt more intelligent and physically real than its competitors. The key technical challenges were to build an AI that could prevent players from getting stuck in frustrating loops, and to create environmental elements that felt tangible and dynamic, not static.",
-      "solution": "Instead of simple move validation, I built a sophisticated evaluation system that scored every potential move based on its strategic value, prioritizing actions that led to a more organized game state. To prevent frustrating back-and-forth moves, I implemented an 'anti-bounce' memory system. For the environmental elements, I wrote a complete spring-mass physics simulation for the chain barriers, allowing them to react, jiggle, and break apart with satisfying, realistic motion.",
-      "outcome": "The move evaluation AI was a huge success, creating a more strategic and less frustrating experience that guided players toward satisfying solutions. The custom physics for the barriers added a level of polish and dynamic feedback rarely seen in the genre. These systems were key contributors to the game's high-quality feel and successful launch on the App Store."
+      "challenge": "The game's design required hundreds of cans per level, making manual placement a massive bottleneck for the design team. Furthermore, the high frequency of spawning and despawning cans posed a significant performance risk on mobile devices due to potential garbage collection spikes and frame drops.",
+      "solution": "I built a robust procedural generation system controlled by a central spawning manager. The entire process was driven by data-only ScriptableObjects, empowering designers to define color palettes, create unlock rules, and set spawn probabilities. To solve the performance challenge, I implemented an object pooling pattern. The system pre-instantiates every can needed for the level at initialization and stores them in a queue. During gameplay, a runtime coroutine efficiently activates and deactivates these pooled objects rather than using expensive object creation and destruction calls.",
+      "outcome": "This dual-system approach was a major success. It completely eliminated the need for manual level sequencing, giving our designers high-level creative control to rapidly iterate on the game's pacing. Crucially, the object pooling architecture resulted in zero runtime memory allocation from the spawning system, delivering a consistently smooth gameplay experience for the player, even in later levels with over 800 active objects."
     }
   },
   {
@@ -212,31 +211,32 @@
     }
   },
   {
-    "id": 2,
-    "title": "Soda Pack",
+    "id": 16,
+    "title": "Spool Drop",
     "tags": [
-      "Grid Puzzle",
-      "Professional",
-      "Unity"
+      "Puzzle Game",
+      "AI & Algorithms",
+      "Custom Physics",
+      "Game Feel"
     ],
     "bulletPoints": [
-      "Developed the central spawning logic, driven by ScriptableObjects to give designers full control over level parameters without touching code.",
-      "Engineered a progressive unlock system that introduced new gameplay mechanics based on player collection milestones.",
-      "Implemented a robust object pooling system that pre-allocated all level assets to eliminate runtime garbage collection, ensuring smooth performance on all devices."
+      "Designed and implemented a complex move evaluation AI with a scoring algorithm and an",
+      "Built a custom spring-mass physics simulation from scratch for dynamic chain barriers that reacted realistically to player interactions.",
+      "Architected the entire level data pipeline using ScriptableObjects for rapid iteration on puzzles, goals, and unique gameplay mechanics."
     ],
-    "description": "As the core systems programmer for this shipped mobile title, I architected and implemented the procedural level generation system. My primary achievement was designing a flexible, data-driven engine that could generate endless, non-repetitive puzzle scenarios while maintaining a rock-solid frame rate, solving a critical design and performance bottleneck.",
+    "description": "On this professionally shipped mobile puzzle game, I architected the core gameplay loop and the advanced systems that drove its unique feel. I moved beyond simple sorting logic to implement a sophisticated move evaluation AI and a custom physics engine for dynamic environmental reactions, creating a deeply strategic and visually satisfying player experience.",
     "links": [
       {
         "title": "📱 Play On App Store",
-        "url": "https://apps.apple.com/in/app/soda-pack/id6740762084"
+        "url": "https://apps.apple.com/in/app/rope-sort-sortem-all/id6738644067"
       }
     ],
     "mediaType": "iframe",
-    "mediaSource": "https://www.youtube.com/embed/5oF89q_xxnM?si=z8CmmSdvZLwCuGxy",
+    "mediaSource": "https://www.youtube.com/embed/8My2c83Iaho?si=FZDV3jsBjGirNOF6",
     "technicalDetails": {
-      "challenge": "The game's design required hundreds of cans per level, making manual placement a massive bottleneck for the design team. Furthermore, the high frequency of spawning and despawning cans posed a significant performance risk on mobile devices due to potential garbage collection spikes and frame drops.",
-      "solution": "I built a robust procedural generation system controlled by a central spawning manager. The entire process was driven by data-only ScriptableObjects, empowering designers to define color palettes, create unlock rules, and set spawn probabilities. To solve the performance challenge, I implemented an object pooling pattern. The system pre-instantiates every can needed for the level at initialization and stores them in a queue. During gameplay, a runtime coroutine efficiently activates and deactivates these pooled objects rather than using expensive object creation and destruction calls.",
-      "outcome": "This dual-system approach was a major success. It completely eliminated the need for manual level sequencing, giving our designers high-level creative control to rapidly iterate on the game's pacing. Crucially, the object pooling architecture resulted in zero runtime memory allocation from the spawning system, delivering a consistently smooth gameplay experience for the player, even in later levels with over 800 active objects."
+      "challenge": "The market for sorting puzzles is crowded, so the goal was to create a game that felt more intelligent and physically real than its competitors. The key technical challenges were to build an AI that could prevent players from getting stuck in frustrating loops, and to create environmental elements that felt tangible and dynamic, not static.",
+      "solution": "Instead of simple move validation, I built a sophisticated evaluation system that scored every potential move based on its strategic value, prioritizing actions that led to a more organized game state. To prevent frustrating back-and-forth moves, I implemented an 'anti-bounce' memory system. For the environmental elements, I wrote a complete spring-mass physics simulation for the chain barriers, allowing them to react, jiggle, and break apart with satisfying, realistic motion.",
+      "outcome": "The move evaluation AI was a huge success, creating a more strategic and less frustrating experience that guided players toward satisfying solutions. The custom physics for the barriers added a level of polish and dynamic feedback rarely seen in the genre. These systems were key contributors to the game's high-quality feel and successful launch on the App Store."
     }
   },
   {
