@@ -141,17 +141,17 @@
     ],
     "bulletPoints": [
       "Architected a server backend that managed multiple, isolated game loops on a single instance.",
-      "Developed a state management system to handle hundreds of concurrent Blackjack sessions without data conflicts.",
+      "Developed a state management system to handle around 100 concurrent Blackjack sessions without data conflicts.",
       "Used Unity Netcode for GameObjects for the client-server communication layer."
     ],
-    "description": "This project was an architectural R&D initiative to drastically reduce server costs for the studio's live poker games. I designed and built a proof-of-concept for a multi-instance server capable of running hundreds of concurrent, independent game sessions, a significant upgrade from our existing one-server-per-game model.",
+    "description": "This project was an architectural R&D initiative to drastically reduce server costs for the studio's live poker games. I designed and built a proof-of-concept for a multi-instance server capable of running around 100 concurrent, independent game sessions, a significant upgrade from our existing one-server-per-game model.",
     "links": [],
     "mediaType": "video",
     "mediaSource": "videos/Blackjack.mp4",
     "technicalDetails": {
       "challenge": "The studio's existing poker games required a dedicated server instance for each match. This was becoming financially unsustainable as the player base grew, creating a direct threat to the games' profitability.",
       "solution": "I designed a scalable, multi-instance architecture controlled by a global 'Server Manager.' When a new game session was needed, the manager would dynamically instantiate a shared Network Manager prefab on both the server and the relevant clients. This manager would then spawn a server-authoritative 'Backend Manager' to handle game logic and a 'Frontend Manager' on each client for UI. The system efficiently pooled players into available game sessions, each identified by a unique ID to ensure data was perfectly isolated.",
-      "outcome": "The proof-of-concept was a success. The architecture I designed was subsequently adopted and implemented by another developer for the studio's live poker titles, validating the design and successfully solving the client's server cost issues."
+      "outcome": "The proof-of-concept worked as designed. Another developer subsequently migrated one of the studio's poker titles onto the architecture, and we tested that build running locally."
     }
   },
   {
