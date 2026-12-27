@@ -30,7 +30,7 @@ li{margin-bottom:10px}ul{padding-left:20px}
 .topic{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:600}
 .topic span:last-child{color:var(--soft);font-weight:500;white-space:nowrap}
 
-.demo{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0 10px}
+.demo{display:grid;grid-template-columns:1fr 240px;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0 10px}
 .player{display:flex;align-items:center;gap:12px;background:#17352f;border-radius:14px 14px 14px 4px;padding:10px 14px 10px 10px;font-size:.82rem;font-variant-numeric:tabular-nums;color:#cfe6e0}
 #play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--teal);color:#0d2320;display:grid;place-items:center;cursor:pointer}
 #play:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
@@ -40,21 +40,19 @@ li{margin-bottom:10px}ul{padding-left:20px}
 .w,mark{transition:opacity .25s,background .5s,color .5s}
 .live .w{opacity:.16}.live .w.said{opacity:1}
 .live:not(.marked) #words mark{background:transparent;color:inherit}
-.screen{background:#0b0b0d;border:1px solid var(--line);border-radius:14px;padding:14px}
-.crumb{font-size:.75rem;color:var(--soft);font-weight:600}.title{font-weight:700;font-size:.95rem;line-height:1.35;margin-bottom:12px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot,.ghost{min-height:148px;border-radius:12px}
-.slot{grid-column:1/-1;border:1px dashed #3d6b55}.ghost{min-height:92px}
-.card{height:100%;background:#10392a;border:1px solid #2c7a59;border-radius:12px;padding:10px;color:#c9f2de;font-size:.8rem;line-height:1.5;display:flex;flex-direction:column}
-.card p{margin:5px 0;flex:1}.card small{color:#93c7ad;font-size:.72rem}
-.live:not(.filed) .card{opacity:0;transform:translate(-60px,-24px) scale(1.12)}
-.live.filed .card{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.ghost{background:#17171b;border:1px solid #26262c;padding:14px 10px}.ghost i{display:block;height:7px;border-radius:4px;background:#2a2a31;margin-bottom:10px}.ghost i:last-child{width:60%}
+.phone{position:relative;width:100%;max-width:250px;margin:0 auto;aspect-ratio:1/2;border-radius:26px;overflow:hidden;border:5px solid #34343c;background:#09090b}
+.phone img{width:100%;height:100%;display:block}
+.demo .phone img{position:absolute;inset:0;transition:opacity .45s}
+.s-record,.s-player{opacity:0}
+.live:not(.marked) .s-record,.live.marked:not(.filed) .s-player{opacity:1}
+.live:not(.filed) .s-topics,.live:not(.filed) .spot{opacity:0}
+.spot{position:absolute;left:51.5%;top:63.5%;width:44.6%;height:14.3%;border:3px solid var(--amber);border-radius:9px;transition:opacity .4s .3s}
+.timer{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:center}
 .status{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--teal)}
 blockquote{margin:12px 0 16px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;font-weight:500}
 .note{font-size:.85rem;color:var(--soft)}
 footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid var(--line)}
-@media(max-width:560px){.shift{grid-template-columns:1fr}.demo{grid-template-columns:1fr;padding:14px}}
+@media(max-width:560px){.shift{grid-template-columns:1fr}.demo,.timer{grid-template-columns:1fr}.demo{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -87,18 +85,15 @@ footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid
     <div class="player"><button id="play" aria-label="Play the voice note"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path id="icon" d="M2 0l16 10L2 20z" fill="currentColor"/></svg></button><div class="bars" id="bars" aria-hidden="true"><i style="height:92%"></i><i style="height:69%"></i><i style="height:49%"></i><i style="height:32%"></i><i style="height:92%"></i><i style="height:51%"></i><i style="height:51%"></i><i style="height:74%"></i><i style="height:44%"></i><i style="height:81%"></i><i style="height:92%"></i><i style="height:30%"></i><i style="height:89%"></i><i style="height:81%"></i><i style="height:69%"></i><i style="height:92%"></i><i style="height:76%"></i><i style="height:66%"></i><i style="height:87%"></i><i style="height:73%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:69%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:100%"></i><i style="height:82%"></i><i style="height:49%"></i><i style="height:82%"></i><i style="height:87%"></i><i style="height:55%"></i><i style="height:53%"></i><i style="height:96%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:100%"></i><i style="height:56%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:97%"></i><i style="height:31%"></i><i style="height:100%"></i><i style="height:71%"></i><i style="height:17%"></i></div><span id="time">0:27</span></div>
     <p id="words"><span class="w" data-t="0">jo hamare pass <mark>golden rice</mark> hota hai</span> <span class="w" data-t="2.45">wo <mark>biofortification</mark> ka example hota hai.</span> <span class="w" data-t="5.84">aise yaad rakh lo</span> <span class="w" data-t="7.31">ki fort kila banta hai na</span> <span class="w" data-t="9.33">toh kile mein kya hota hai</span> <span class="w" data-t="11.07">golden rice banaye jate hain</span> <span class="w" data-t="13.14">matlab normal chawal thodi khayenge</span> <span class="w" data-t="15.62">wo golden rice khayenge</span> <span class="w" data-t="17.33">jiske andar <mark>vitamin A rich</mark> hota hai</span> <span class="w" data-t="19.99">toh wahan pe kya ho raha hai</span> <span class="w" data-t="21.77"><mark>biofortification</mark> ho raha hai</span> <span class="w" data-t="23.9">thik hai?</span> <span class="w" data-t="25.11"><mark>biofortification</mark>.</span></p>
   </div>
-  <div class="screen">
-    <div class="crumb">Biology</div>
-    <div class="title">Biotechnology and its Applications</div>
-    <div class="cards">
-      <div class="slot"><div class="card" id="card"><b>Biology</b><p>jo hamare pass golden rice hota hai wo biofortification ka example hota hai. aise yaad rakh lo ki fort kila...</p><small>Biotechnology and its Applications</small></div></div>
-      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
+  <div class="phone">
+    <img class="s-record" src="record.webp" width="600" height="1200" alt="The app recording a voice note, with a small black cat keeping company">
+    <img class="s-player" src="player.webp" width="600" height="1200" alt="The finished note playing, with the key words highlighted">
+    <img class="s-topics" src="topics.webp" width="600" height="1200" alt="Biology topics in the app, each with its number of notes">
+    <span class="spot" aria-hidden="true"></span>
   </div>
   <p class="status" id="status" aria-live="polite">Press play to watch it happen.</p>
 </div>
-<p class="note">The words are theirs. The voice is computer generated.</p>
+<p class="note">The words are theirs and the screens are from the real app. The voice is computer generated.</p>
 <p>"Kila" is Hindi for fort. So bio<b>fort</b>ification becomes a fort, and the people inside eat golden rice, not normal rice. Translate it or tidy it up, and the trick is gone.</p>
 <h3>Another one</h3>
 <blockquote><mark>Chitin</mark> ki jo <mark>monomer</mark> hoti hai vo kya hoti hai <mark>N-acetyl glucosamine</mark>, <mark>N-acetyl glucosamine</mark>. Isko kaise yaad rakh sakte hain? <mark>Nag</mark> se yaad rakh sakte hain. Toh <mark>chitin</mark> ki jo apne paas mein <mark>monomer</mark> hoti hai vo kya hota hai <mark>N-acetyl glucosamine</mark> yaani ki <mark>NAG</mark>.</blockquote>
@@ -126,7 +121,10 @@ footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid
 <p>I designed it and built it with Claude Code, and I run it on my own server.</p>
 
 <h2>It keeps changing with them</h2>
-<p>They study in bursts: about 30 minutes on, 5 minutes off, repeat. So I added a timer that works that way. If a round ends while they're recording, it waits for them to finish. More features are coming as their course goes on.</p>
+<div class="timer"><div><p>They study in bursts: about 30 minutes on, 5 minutes off, repeat. So I added a timer that works that way. If a round ends while they're recording, it waits for them to finish.</p>
+<p>There's also a small black cat that keeps them company. It puts on headphones when a note plays, and it never makes them feel bad for taking a break.</p>
+<p>More features are coming as their course goes on.</p></div>
+<div class="phone"><img src="timer.webp" width="600" height="1200" loading="lazy" alt="The study timer set to 30 minutes of study and a 5 minute break"></div></div>
 
 <h2>What I took from it</h2>
 <p>I build level editors for game designers, and this turned out to be the same job. <mark>Watch how someone really works, then make the tool fit them.</mark></p>
@@ -150,7 +148,7 @@ $('play').onclick=()=>{
 audio.onplay=()=>{icon(true);say('Writing down every word...');cancelAnimationFrame(raf);draw()};
 audio.onpause=()=>{icon(false);if(!audio.ended)say('Paused')};
 audio.onended=()=>{icon(false);draw();cancelAnimationFrame(raf);said.forEach(w=>w.classList.add('said'));$('time').textContent=clock(total);
-  say('Highlighting what matters...');timers=[setTimeout(()=>demo.classList.add('marked'),500),setTimeout(()=>{demo.classList.add('filed');say('Filed under Biology, in the right topic.')},1700)]};
+  say('Highlighting what matters...');timers=[setTimeout(()=>demo.classList.add('marked'),400),setTimeout(()=>{demo.classList.add('filed');say('Filed under Biology, in the right topic.')},3400)]};
 </script>
 </body>
 </html>

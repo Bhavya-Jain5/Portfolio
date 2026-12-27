@@ -52,6 +52,35 @@
     }
   },
   {
+    "id": 19,
+    "title": "A Notes App for Exactly One Person",
+    "tags": [
+      "AI Tools",
+      "Voice Notes",
+      "TypeScript",
+      "User-Centred Design"
+    ],
+    "bulletPoints": [
+      "Turns Hinglish voice notes into searchable, highlighted notes, sorted by subject and topic.",
+      "The AI can highlight and sort, but it can never change the student's own words.",
+      "Recordings are saved on the phone first, and notes wait and retry if a service is down."
+    ],
+    "description": "Someone close to me studies by explaining things out loud. Their voice notes were piling up in my WhatsApp, so I built an app around the way they study.",
+    "links": [
+      {
+        "title": "Hear it and read the story",
+        "url": "notes-app/"
+      }
+    ],
+    "mediaType": "image",
+    "mediaSource": "notes-app/cover.jpg",
+    "technicalDetails": {
+      "challenge": "Voice notes mix Hindi, English and medical terms, and the messy wording matters because the memory tricks are in it. The first version also returned empty transcripts for two long recordings, with no error.",
+      "solution": "I rebuilt it as a queue of small steps. Audio is saved on the phone, then transcribed. The AI suggests a spelling for each Hindi word and normal code makes the swap, so words can't be added or dropped. Highlights that don't match the note exactly are thrown away. A backup service takes over if the first one is down. Built with Claude Code.",
+      "outcome": "The first version held 259 voice notes across 76 topics by the exam. The rebuilt version is live for the student's medical degree, running on my own server with nightly backups and automated tests."
+    }
+  },
+  {
     "id": 1,
     "title": "Crystal Heroes (Match 3 RPG Game)",
     "tags": [

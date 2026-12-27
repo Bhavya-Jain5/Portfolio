@@ -112,6 +112,8 @@ function createProjectCard(project) {
           <p>Your browser doesn't support HTML5 video. <a href="${escapeHtml(project.mediaSource)}">Download the video</a> instead.</p>
         </video>
       `;
+    } else if (project.mediaType === 'image') {
+      mediaHtml = `<img class="card-image" src="${escapeHtml(project.mediaSource)}" alt="${escapeHtml(project.title)}" loading="lazy">`;
     } else if (project.mediaType === 'iframe') {
       mediaHtml = `<iframe class="yt-embed" src="${escapeHtml(project.mediaSource)}" frameborder="0" allowfullscreen></iframe>`;
     }

@@ -511,3 +511,12 @@ h2.section-title {
   .highlight-description { font-size: 0.95rem; }
   .highlight-video { height: 200px; }
 }
+
+.card .card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 0.8rem 0 0.25rem 0;
+  display: block;
+}
