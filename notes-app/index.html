@@ -30,18 +30,32 @@ li{margin-bottom:10px}ul{padding-left:20px}
 .topic{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem;font-weight:600}
 .topic span:last-child{color:var(--soft);font-weight:500;white-space:nowrap}
 
-.demo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:26px 0 10px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:20px}
-.steps button{font:600 .85rem/1.3 inherit;font-family:inherit;color:var(--soft);background:none;border:0;border-bottom:3px solid var(--line);padding:10px 4px;cursor:pointer;text-align:left;min-height:48px}
-.steps button[aria-pressed=true]{color:var(--text);border-color:var(--amber)}
-.steps button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-.filed{font-size:.88rem;font-weight:600;min-height:1.7em;margin-bottom:8px;color:var(--soft)}
-#words{min-height:7em;font-weight:500;margin:0}
-#why{border-top:1px solid var(--line);margin:18px 0 0;padding-top:16px;color:var(--soft);font-size:.93rem;min-height:6.6em}
+.demo{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0 10px}
+.player{display:flex;align-items:center;gap:12px;background:#17352f;border-radius:14px 14px 14px 4px;padding:10px 14px 10px 10px;font-size:.82rem;font-variant-numeric:tabular-nums;color:#cfe6e0}
+#play{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--teal);color:#0d2320;display:grid;place-items:center;cursor:pointer}
+#play:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.bars{flex:1;min-width:0;height:34px;display:flex;align-items:center;gap:2px}
+.bars i{flex:1;background:#4d8478;border-radius:2px}.bars i.on{background:#a5efe2}
+#words{margin:16px 2px 0;font-weight:500;font-size:.98rem;line-height:1.75}
+.w,mark{transition:opacity .25s,background .5s,color .5s}
+.live .w{opacity:.16}.live .w.said{opacity:1}
+.live:not(.marked) #words mark{background:transparent;color:inherit}
+.screen{background:#0b0b0d;border:1px solid var(--line);border-radius:14px;padding:14px}
+.crumb{font-size:.75rem;color:var(--soft);font-weight:600}.title{font-weight:700;font-size:.95rem;line-height:1.35;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot,.ghost{min-height:148px;border-radius:12px}
+.slot{grid-column:1/-1;border:1px dashed #3d6b55}.ghost{min-height:92px}
+.card{height:100%;background:#10392a;border:1px solid #2c7a59;border-radius:12px;padding:10px;color:#c9f2de;font-size:.8rem;line-height:1.5;display:flex;flex-direction:column}
+.card p{margin:5px 0;flex:1}.card small{color:#93c7ad;font-size:.72rem}
+.live:not(.filed) .card{opacity:0;transform:translate(-60px,-24px) scale(1.12)}
+.live.filed .card{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ghost{background:#17171b;border:1px solid #26262c;padding:14px 10px}.ghost i{display:block;height:7px;border-radius:4px;background:#2a2a31;margin-bottom:10px}.ghost i:last-child{width:60%}
+.status{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--teal)}
 blockquote{margin:12px 0 16px;padding:18px 22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;font-weight:500}
 .note{font-size:.85rem;color:var(--soft)}
 footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid var(--line)}
-@media(max-width:560px){.shift{grid-template-columns:1fr}.demo{padding:16px}#words{min-height:12em}#why{min-height:9.5em}}
+@media(max-width:560px){.shift{grid-template-columns:1fr}.demo{grid-template-columns:1fr;padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -66,20 +80,29 @@ footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid
 <h2>I started with the real voice notes</h2>
 <p>Before building anything, I ran 17 of the actual voice notes through an AI model to see if it could handle messy Hinglish full of science terms. It could, so I built around that.</p>
 
-<h2>They remember things with little tricks</h2>
-<div class="demo">
-  <div class="steps" role="group" aria-label="Steps">
-    <button data-s="0" aria-pressed="true">1. Their words</button>
-    <button data-s="1" aria-pressed="false">2. Highlights</button>
-    <button data-s="2" aria-pressed="false">3. Filed</button>
+<h2>Hear a voice note become a note</h2>
+<p>They remember things with little tricks. This is how they remember biofortification.</p>
+<div class="demo" id="demo">
+  <div class="left">
+    <div class="player"><button id="play" aria-label="Play the voice note"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path id="icon" d="M2 0l16 10L2 20z" fill="currentColor"/></svg></button><div class="bars" id="bars" aria-hidden="true"><i style="height:92%"></i><i style="height:69%"></i><i style="height:49%"></i><i style="height:32%"></i><i style="height:92%"></i><i style="height:51%"></i><i style="height:51%"></i><i style="height:74%"></i><i style="height:44%"></i><i style="height:81%"></i><i style="height:92%"></i><i style="height:30%"></i><i style="height:89%"></i><i style="height:81%"></i><i style="height:69%"></i><i style="height:92%"></i><i style="height:76%"></i><i style="height:66%"></i><i style="height:87%"></i><i style="height:73%"></i><i style="height:50%"></i><i style="height:100%"></i><i style="height:69%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:100%"></i><i style="height:82%"></i><i style="height:49%"></i><i style="height:82%"></i><i style="height:87%"></i><i style="height:55%"></i><i style="height:53%"></i><i style="height:96%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:100%"></i><i style="height:56%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:97%"></i><i style="height:31%"></i><i style="height:100%"></i><i style="height:71%"></i><i style="height:17%"></i></div><span id="time">0:27</span></div>
+    <p id="words"><span class="w" data-t="0">jo hamare pass <mark>golden rice</mark> hota hai</span> <span class="w" data-t="2.45">wo <mark>biofortification</mark> ka example hota hai.</span> <span class="w" data-t="5.84">aise yaad rakh lo</span> <span class="w" data-t="7.31">ki fort kila banta hai na</span> <span class="w" data-t="9.33">toh kile mein kya hota hai</span> <span class="w" data-t="11.07">golden rice banaye jate hain</span> <span class="w" data-t="13.14">matlab normal chawal thodi khayenge</span> <span class="w" data-t="15.62">wo golden rice khayenge</span> <span class="w" data-t="17.33">jiske andar <mark>vitamin A rich</mark> hota hai</span> <span class="w" data-t="19.99">toh wahan pe kya ho raha hai</span> <span class="w" data-t="21.77"><mark>biofortification</mark> ho raha hai</span> <span class="w" data-t="23.9">thik hai?</span> <span class="w" data-t="25.11"><mark>biofortification</mark>.</span></p>
   </div>
-  <div class="filed" id="filed"></div>
-  <p id="words"></p>
-  <p id="why" aria-live="polite"></p>
+  <div class="screen">
+    <div class="crumb">Biology</div>
+    <div class="title">Biotechnology and its Applications</div>
+    <div class="cards">
+      <div class="slot"><div class="card" id="card"><b>Biology</b><p>jo hamare pass golden rice hota hai wo biofortification ka example hota hai. aise yaad rakh lo ki fort kila...</p><small>Biotechnology and its Applications</small></div></div>
+      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <p class="status" id="status" aria-live="polite">Press play to watch it happen.</p>
 </div>
-<h3>Some tricks need both languages</h3>
-<blockquote>jo hamare pass <mark>golden rice</mark> hota hai wo <mark>biofortification</mark> ka example hota hai. aise yaad rakh lo ki fort kila banta hai na toh kile mein kya hota hai golden rice banaye jate hain matlab normal chawal thodi khayenge wo golden rice khayenge jiske andar <mark>vitamin A rich</mark> hota hai toh wahan pe kya ho raha hai <mark>biofortification</mark> ho raha hai thik hai? <mark>biofortification</mark>.</blockquote>
+<p class="note">The words are theirs. The voice is computer generated.</p>
 <p>"Kila" is Hindi for fort. So bio<b>fort</b>ification becomes a fort, and the people inside eat golden rice, not normal rice. Translate it or tidy it up, and the trick is gone.</p>
+<h3>Another one</h3>
+<blockquote><mark>Chitin</mark> ki jo <mark>monomer</mark> hoti hai vo kya hoti hai <mark>N-acetyl glucosamine</mark>, <mark>N-acetyl glucosamine</mark>. Isko kaise yaad rakh sakte hain? <mark>Nag</mark> se yaad rakh sakte hain. Toh <mark>chitin</mark> ki jo apne paas mein <mark>monomer</mark> hoti hai vo kya hota hai <mark>N-acetyl glucosamine</mark> yaani ki <mark>NAG</mark>.</blockquote>
+<p>Chitin is made of N-acetyl glucosamine, or NAG. So they just remember "Nag".</p>
 
 <h2>Three choices that came from how they study</h2>
 <h3>Their words never get corrected</h3>
@@ -113,15 +136,21 @@ footer{margin-top:72px;padding-top:26px;padding-bottom:56px;border-top:1px solid
 </footer>
 <script>
 document.getElementById('pile').innerHTML=['0:48','2:13','0:31','1:56','3:07'].map(t=>'<div class="vn"><svg width="12" height="14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg><span class="wave"></span><span>'+t+'</span></div>').join('');
-const note="[Chitin] ki jo [monomer] hoti hai vo kya hoti hai [N-acetyl glucosamine], [N-acetyl glucosamine]. Isko kaise yaad rakh sakte hain? [Nag] se yaad rakh sakte hain. Toh [chitin] ki jo apne paas mein [monomer] hoti hai vo kya hota hai [N-acetyl glucosamine] yaani ki [NAG].";
-const plain=note.replace(/[\[\]]/g,""),marked=note.replace(/\[/g,"<mark>").replace(/\]/g,"</mark>");
-const steps=[
- {filed:"New note",words:plain,why:"In English: chitin is made of N-acetyl glucosamine, and you can remember it as \"Nag\", from NAG. That memory trick is how it sticks for them, and a tidy AI summary could easily have cut it."},
- {filed:"New note",words:marked,why:"The AI marks what matters for the exam. The words underneath stay the same."},
- {filed:"Biology › Biomolecules",words:marked,why:"The note sits with everything else they said about biomolecules, ready for revision."}];
-const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-s]')];
-function show(i){$('filed').textContent=steps[i].filed;$('words').innerHTML=steps[i].words;$('why').textContent=steps[i].why;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
-buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+const demo=document.getElementById('demo'),audio=new Audio('golden-rice.mp3'),said=[...document.querySelectorAll('.w')],bars=[...document.querySelectorAll('#bars i')],$=id=>document.getElementById(id);
+audio.preload='metadata';
+const total=27.03,clock=s=>'0:'+String(Math.max(0,Math.round(s))).padStart(2,'0'),say=t=>{if($('status').textContent!==t)$('status').textContent=t};
+let timers=[],raf=0;
+function icon(on){$('icon').setAttribute('d',on?'M1 0h5v20H1zM12 0h5v20h-5z':'M2 0l16 10L2 20z');$('play').setAttribute('aria-label',on?'Pause':'Play the voice note')}
+function draw(){const t=audio.currentTime;said.forEach(w=>w.classList.toggle('said',t>=+w.dataset.t));bars.forEach((b,i)=>b.classList.toggle('on',i/bars.length<t/total));$('time').textContent=clock(total-t);if(!audio.paused)raf=requestAnimationFrame(draw)}
+$('play').onclick=()=>{
+  if(!audio.paused)return audio.pause();
+  if(audio.ended||audio.currentTime===0){timers.forEach(clearTimeout);audio.currentTime=0;demo.classList.remove('marked','filed');demo.classList.add('live')}
+  audio.play().catch(()=>{demo.classList.remove('live');say("The audio couldn't play here. This is the finished note.")});
+};
+audio.onplay=()=>{icon(true);say('Writing down every word...');cancelAnimationFrame(raf);draw()};
+audio.onpause=()=>{icon(false);if(!audio.ended)say('Paused')};
+audio.onended=()=>{icon(false);draw();cancelAnimationFrame(raf);said.forEach(w=>w.classList.add('said'));$('time').textContent=clock(total);
+  say('Highlighting what matters...');timers=[setTimeout(()=>demo.classList.add('marked'),500),setTimeout(()=>{demo.classList.add('filed');say('Filed under Biology, in the right topic.')},1700)]};
 </script>
 </body>
 </html>
